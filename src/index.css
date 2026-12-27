@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background-color: #090e19;
+    color: #f1f5f9;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.65);
+}
+
+.voxel-border {
+  border: 2px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 3px 0 0 rgba(2, 6, 23, 0.65);
+}
+
+.voxel-btn {
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+.voxel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgba(2, 6, 23, 0.7) !important;
+}
+
+/* Speech bubble pop animation */
+@keyframes bubblePop {
+  0% {
+    transform: translate(-50%, -95%) scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -100%) scale(1);
+    opacity: 1;
+  }
+}
+.speech-bubble-anim {
+  animation: bubblePop 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Red alert flash when kill switch fires */
+@keyframes redFlash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.kill-flash {
+  animation: redFlash 750ms ease-out forwards;
+}
+
+/* Print-optimized 16:9 slide PDF export */
+.print-deck-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 16in 9in;
+    margin: 0;
+  }
+  html,
+  body,
+  #root {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #0b1020 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-deck-only {
+    display: block !important;
+  }
+  .print-slide-page {
+    width: 16in;
+    height: 9in;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+    background: #0d1323 !important;
+    color: #f8fafc !important;
+    padding: 0.6in 0.75in;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .print-slide-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
